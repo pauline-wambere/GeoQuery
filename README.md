@@ -1,13 +1,17 @@
 🌍 Nairobi Geospatial Dataset Query AI Agent
 
-A type-safe natural-language GIS query agent built with Python, Pydantic AI, Google Gemini, GeoPandas, and PostGIS.
-Instead of allowing an LLM to generate raw SQL or guess spatial coordinates, this agent uses strictly validated, parameterized spatial tools (@gis_agent.tool) to run accurate metric buffer queries, layer schema summaries, and category filtering across Nairobi environmental, infrastructure, and land-use datasets.
+A natural-language GIS query agent built with Python, Pydantic AI, Google Gemini, GeoPandas and Shapely.
+
+GeoQuery translates natural-language spatial questions into structured queries, validates spatial parameters and uses geospatial tools to identify nearby features and calculate distances.
+
+This current prototype agent uses strictly validated, parameterized spatial tools to run accurate metric buffer queries, layer schema summaries, and category filtering across Nairobi environmental, infrastructure, and land-use datasets.
 
 ✨ Key Engineering & Geomatics Features
 
 • CRS-Accurate Metric Calculations: Automatically transforms geographic coordinates from WGS84 (EPSG:4326) to projected WGS84 / UTM Zone 37S (EPSG:32737) before computing buffer distances in meters—eliminating degree-to-meter distortion errors in Kenya.
 • Zero-Hallucination Tool Calling: Uses pydantic-ai with google:gemini-3.8-flash (and gemini-4-hydrogen support) to enforce strict Pydantic input schemas (Literal categories, bounded search radii) and structured JSON output (SpatialQueryResult).
-• SQL Injection Prevention: Replaces arbitrary LLM-generated SQL with parameterized PostGIS queries (ST_DWithin, ST_Transform) and an in-memory GeoPandas fallback for instant local or Google Colab testing.
+• Local Execution: Uses an in-memory GeoPandas dataset for initial testing without requiring a live PostGIS database.
+• Geospatial Data Inspection: Summarizes feature counts, coordinate reference systems and category distributions.
 
 🏗️ Architecture & Project Structure
 
@@ -38,9 +42,9 @@ pip install "pydantic-ai-slim[google]" geopandas shapely sqlalchemy geoalchemy2 
 
 Generate a free API key from Google AI Studio and set it as an environment variable (never hardcode keys into your script): [1] (https://pydantic.dev/docs/ai/models/google/), [2] (https://realpython.com/python-project-for-agentic-coding/)
 bash
-export GEMINI_API_KEY="your-google-ai-studio-key"
+export GOOGLE_API_KEY="your-google-ai-studio-key"
 
-(In Google Colab, add GEMINI_API_KEY under the left-sidebar Secrets panel and toggle notebook access ON.)
+(In Google Colab, add GOOGLE_API_KEY under the left-sidebar Secrets panel and toggle notebook access ON.)
 
 4. Run the Agent
 
@@ -55,7 +59,7 @@ User Prompt:
 Structured JSON Output (SpatialQueryResult):
 json
 {
-  "answer": "Within 3 kilometers of Kasarani (-1.2220, 36.8970), there are two matching features: Duduville Pollinator Plot (pollinator_site) at 60.4 meters away, and Thika Superhighway Reserve Marker (road_corridor) at 1,838.6 meters away.",
+  "answer": "Within 3 kilometers of Kasarani (-1.2220, 36.8970), there are two matching features: Duduville Pollinator Plot (pollinator_site) at 56.8 meters away, and Thika Superhighway Reserve Marker (road_corridor) at 1,840.6 meters away.",
   "matched_records": 2,
   "crs_used": "EPSG:32737 (UTM Zone 37S)",
   "methodology_note": "Reprojected WGS84 (EPSG:4326) point and layer geometries to UTM Zone 37S (EPSG:32737) to compute exact Euclidean buffer distances within a 3,000m radius."
@@ -64,9 +68,9 @@ json
 
 🗺️ Roadmap & Future Extensions
 
-• [ ] Add check_polygon_overlap tool using ST_Intersects for land-use conflict zone overlay analysis.
-• [ ] Connect a live cloud PostGIS instance (Supabase / Neon) with GeoJSON export endpoints.
-• [ ] Add a lightweight Streamlit or Framer front-end chat interface for interactive map visualization.
+• Polygon overlap analysis: Add check_polygon_overlap tool using ST_Intersects for land-use conflicts and overlapping spatial features.
+• Live spatial database integration: Connect to a live cloud PostGIS instance with GeoJSON exports support.
+• Interactive visualization: Develop a lightweight Streamlit or Framer front-end chat interface for displaying spatial query results, charts and interactive maps.
 
 
 👩‍💻 Author
