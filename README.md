@@ -5,7 +5,7 @@ Instead of allowing an LLM to generate raw SQL or guess spatial coordinates, thi
 
 ✨ Key Engineering & Geomatics Features
 
-• CRS-Accurate Metric Calculations: Automatically transforms geographic coordinates from WGS84 (EPSG:4326) to projected Arc 1960 / UTM Zone 37S (EPSG:32737) before computing buffer distances in meters—eliminating degree-to-meter distortion errors in Kenya.
+• CRS-Accurate Metric Calculations: Automatically transforms geographic coordinates from WGS84 (EPSG:4326) to projected WGS84 / UTM Zone 37S (EPSG:32737) before computing buffer distances in meters—eliminating degree-to-meter distortion errors in Kenya.
 • Zero-Hallucination Tool Calling: Uses pydantic-ai with google:gemini-3.8-flash (and gemini-4-hydrogen support) to enforce strict Pydantic input schemas (Literal categories, bounded search radii) and structured JSON output (SpatialQueryResult).
 • SQL Injection Prevention: Replaces arbitrary LLM-generated SQL with parameterized PostGIS queries (ST_DWithin, ST_Transform) and an in-memory GeoPandas fallback for instant local or Google Colab testing.
 
