@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from pydantic_ai import Agent, RunContext
 
 # Make sure GOOGLE_API_KEY is set in your environment / Colab Secrets
-# os.environ["GOOGLE_API_KEY"] = "AIzaSy..."  # <-- Never commit your raw key to GitHub!
+# os.environ["GOOGLE_API_KEY"] = "......"  # <-- Never commit your raw key to GitHub!
 
 @dataclass
 class SpatialDeps:
