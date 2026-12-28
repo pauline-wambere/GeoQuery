@@ -30,6 +30,7 @@ Registered Agent Tools
 
 bash
 git clone https://github.com/<pauline-wambere>/GeoQuery.git
+
 cd GeoQuery 
 
 2. Install Dependencies
